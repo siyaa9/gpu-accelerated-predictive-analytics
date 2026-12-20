@@ -1,0 +1,81 @@
+project:
+  name: "GPU-Accelerated Predictive Analytics & Forecasting Engine"
+  short_name: "GPU Forecast Engine"
+  version: "1.0.0"
+  random_seed: 42
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  models_dir: "results/models"
+  metrics_dir: "results/metrics"
+  benchmarks_dir: "results/benchmarks"
+  figures_dir: "results/figures"
+
+data:
+  dataset_name: "UCI Individual Household Electric Power Consumption"
+  source_url: "https://archive.ics.uci.edu/ml/machine-learning-databases/00235/household_power_consumption.zip"
+  raw_zip_name: "household_power_consumption.zip"
+  raw_txt_name: "household_power_consumption.txt"
+  hourly_parquet: "power_hourly.parquet"
+  minute_parquet: "power_minute.parquet"
+  target_col: "Global_active_power"
+  license: "CC BY 4.0"
+  resample_freq: "h"
+
+split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+features:
+  lags: [1, 2, 3, 6, 12, 24, 48, 168]
+  rolling_windows: [6, 24, 168]
+  exog_cols:
+    - "Global_reactive_power"
+    - "Voltage"
+    - "Global_intensity"
+    - "Sub_metering_1"
+    - "Sub_metering_2"
+    - "Sub_metering_3"
+  exog_lags: [1, 24]
+
+models:
+  baseline:
+    seasonal_period: 24
+  random_forest:
+    n_estimators: 200
+    max_depth: 16
+    min_samples_leaf: 4
+    n_jobs: -1
+  xgboost:
+    n_estimators: 500
+    learning_rate: 0.05
+    max_depth: 6
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    early_stopping_rounds: 30
+  lstm:
+    seq_length: 48
+    hidden_size: 64
+    num_layers: 2
+    dropout: 0.2
+    batch_size: 128
+    learning_rate: 0.001
+    epochs: 25
+    early_stopping_patience: 6
+
+benchmarks:
+  repeats: 3
+  warmup_runs: 1
+  xgboost_scales: [50000, 150000, 400000, 800000, 1500000]
+  xgboost_rounds: 100
+  dataframe_scales: [100000, 300000, 600000, 1200000, 2000000]
+  lstm_seq_len: 48
+  lstm_batch_sizes: [64, 128, 256]
+  lstm_hidden_size: 128
+  lstm_num_layers: 2
+  lstm_samples: 12000
+  lstm_epochs: 2

@@ -1,0 +1,16 @@
+# Linux / Google Colab GPU Stack (NVIDIA T4 / L4 / A100, CUDA 12.x)
+# Install in Colab using:
+#   pip install -r requirements-gpu-colab.txt --extra-index-url https://pypi.nvidia.com
+cudf-cu12>=24.8.0
+numpy>=1.26.0
+pandas>=2.1.0
+scikit-learn>=1.4.0
+xgboost>=2.1.0
+torch>=2.4.0
+pyarrow>=15.0.0
+pyyaml>=6.0.1
+psutil>=5.9.8
+nvidia-ml-py>=12.535.0
+requests>=2.31.0
+matplotlib>=3.8.0
+plotly>=5.22.0

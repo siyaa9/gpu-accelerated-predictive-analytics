@@ -1,0 +1,40 @@
+# Byte-compiled / Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Raw / large generated data
+data/raw/
+data/processed/*.parquet
+data/processed/*.csv
+!data/processed/.gitkeep
+
+# Secrets & local env
+.env
+.env.*
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Testing / IDE
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

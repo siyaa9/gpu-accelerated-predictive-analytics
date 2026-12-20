@@ -1,0 +1,41 @@
+{
+  "raw_rows": 2075259,
+  "clean_rows_1min": 2075259,
+  "duplicate_timestamps_removed": 0,
+  "missing_before_imputation": {
+    "Global_active_power": 25979,
+    "Global_reactive_power": 25979,
+    "Voltage": 25979,
+    "Global_intensity": 25979,
+    "Sub_metering_1": 25979,
+    "Sub_metering_2": 25979,
+    "Sub_metering_3": 25979
+  },
+  "total_missing_before": 181853,
+  "total_missing_after": 0,
+  "start_timestamp": "2006-12-16 17:24:00",
+  "end_timestamp": "2010-11-26 21:02:00",
+  "columns": [
+    "Global_active_power",
+    "Global_reactive_power",
+    "Voltage",
+    "Global_intensity",
+    "Sub_metering_1",
+    "Sub_metering_2",
+    "Sub_metering_3",
+    "Sub_metering_other"
+  ],
+  "dataset_name": "UCI Individual Household Electric Power Consumption",
+  "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00235/household_power_consumption.zip",
+  "license": "CC BY 4.0",
+  "hourly_rows": 34589,
+  "minute_parquet_mb": 27.17,
+  "hourly_parquet_mb": 1.03,
+  "target_summary": {
+    "mean_kw": 1.0862,
+    "std_kw": 0.8949,
+    "min_kw": 0.124,
+    "max_kw": 6.5605,
+    "median_kw": 0.7995
+  }
+}
